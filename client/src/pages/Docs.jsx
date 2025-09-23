@@ -719,10 +719,12 @@ REACT_APP_ATS_API_URL=your_ats_service_url`}
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+  <div className="min-h-screen bg-gray-50">
+    {/* Add top padding to account for main navbar */}
+    <div className="pt-16 md:pt-20"> {/* Added this wrapper with top padding */}
       <div className="grid grid-cols-1 md:grid-cols-[256px_1fr]">
         {/* Sidebar Navigation */}
-        <div className="bg-white border-b md:border-r border-gray-200 md:min-h-screen md:sticky md:top-0 z-20">
+        <div className="bg-white border-b md:border-r border-gray-200 md:min-h-screen md:sticky md:top-16 z-20"> {/* Changed top to top-16 */}
           <div className="p-4 md:p-6 border-b border-gray-200">
             <h1 className="text-xl font-bold text-gray-900">Documentation</h1>
             <p className="text-gray-600 text-sm mt-1">SmartC.V. Technical Docs</p>
@@ -733,10 +735,11 @@ REACT_APP_ATS_API_URL=your_ats_service_url`}
                 <li key={item.id} className="flex-shrink-0 md:flex-shrink md:w-full">
                   <button
                     onClick={() => setActiveSection(item.id)}
-                    className={`whitespace-nowrap w-full flex items-center gap-3 px-3 py-2 text-left rounded-lg transition-colors ${activeSection === item.id
-                      ? "bg-blue-50 text-blue-700 border-blue-200"
-                      : "text-gray-700 hover:bg-gray-50"
-                      }`}
+                    className={`whitespace-nowrap w-full flex items-center gap-3 px-3 py-2 text-left rounded-lg transition-colors ${
+                      activeSection === item.id
+                        ? "bg-blue-50 text-blue-700 border-blue-200"
+                        : "text-gray-700 hover:bg-gray-50"
+                    }`}
                   >
                     <item.icon className="h-4 w-4" />
                     <span className="text-sm font-medium">{item.label}</span>
@@ -762,16 +765,15 @@ REACT_APP_ATS_API_URL=your_ats_service_url`}
         {/* Main Content */}
         <div className="flex-1 p-4 md:p-8 overflow-x-hidden">
           <div className="max-w-4xl mx-auto space-y-6">
-            {/* Make sure content is visible */}
-            <div className="block w-full">
+            <div className="w-full">
               {renderSection()}
             </div>
           </div>
         </div>
       </div>
     </div>
-
-  );
+  </div>
+);
 }
 
 export default Docs;
