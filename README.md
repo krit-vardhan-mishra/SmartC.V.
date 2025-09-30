@@ -84,13 +84,15 @@ cd smartcv
 # Install frontend
 cd client
 npm install
+cd ..
 
 # Install backend
-cd ../server
+cd server
 npm install
+cd ..
 
 # Install Python ATS service
-cd ../ats-engine
+cd ats-engine
 pip install -r requirements.txt
 
 smartresume/
